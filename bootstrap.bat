@@ -16,12 +16,23 @@ IF NOT DEFINED VCPKG_ROOT (
 
 set BUILD_DIR=build
 set BUILD_TYPE=Release
+set VCPKG_FORCE_SYSTEM_BINARIES=1
+
+echo [SkyCell] Installing vcpkg dependencies (fmt, spdlog, rapidcsv)...
+vcpkg install fmt spdlog rapidcsv --triplet x64-windows-static-md
+
+IF %ERRORLEVEL% NEQ 0 (
+    echo [ERROR] vcpkg dependency install failed.
+    pause
+    exit /b %ERRORLEVEL%
+)
 
 echo [SkyCell] Configuring with CMake (vcpkg toolchain)...
 cmake -B %BUILD_DIR% -S . ^
     -G "Visual Studio 17 2022" -A x64 ^
     -DCMAKE_BUILD_TYPE=%BUILD_TYPE% ^
     -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" ^
+    -DVCPKG_MANIFEST_MODE=OFF ^
     -DVCPKG_TARGET_TRIPLET=x64-windows-static-md
 
 IF %ERRORLEVEL% NEQ 0 (

@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.26)
+include(FetchContent)
 
 # ── Project ────────────────────────────────────────────────────────────────────
 project(
@@ -14,10 +15,20 @@ set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)    # LTO in Release
 # ── Output layout ──────────────────────────────────────────────────────────────
 # Always drop the DLL into the mod's Data/SKSE/Plugins folder so you can
 # directly symlink the build directory into your MO2 mod list.
-set(OUTPUT_DIR "${CMAKE_SOURCE_DIR}/../Data/SKSE/Plugins")
+set(OUTPUT_DIR "${CMAKE_SOURCE_DIR}/Data/SKSE/Plugins")
 
-# ── Dependencies (via vcpkg) ───────────────────────────────────────────────────
-find_package(CommonLibSSE CONFIG REQUIRED)   # CommonLibSSE-NG
+# ── Dependencies ───────────────────────────────────────────────────────────────
+# Pull CommonLibSSE-NG directly from CharmedBaryon's GitHub repository.
+set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    CommonLibSSE
+    GIT_REPOSITORY https://github.com/CharmedBaryon/CommonLibSSE-NG.git
+    GIT_TAG        v3.7.0
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(CommonLibSSE)
+
 find_package(spdlog CONFIG REQUIRED)
 
 # ── Source files ───────────────────────────────────────────────────────────────
@@ -36,11 +47,7 @@ set(HEADERS
 )
 
 # ── Target ─────────────────────────────────────────────────────────────────────
-add_commonlibsse_plugin(${PROJECT_NAME}
-    SOURCES ${SOURCES} ${HEADERS}
-    # Tell CommonLibSSE-NG which SKSE versions we support
-    MINIMUM_SKSE_VERSION 2.2.3
-)
+add_library(${PROJECT_NAME} SHARED ${SOURCES} ${HEADERS})
 
 # Use a pre-compiled header to keep build times sane.
 target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h)
@@ -82,11 +89,3 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
     COMMENT "Deploying ${PROJECT_NAME}.dll to mod directory"
 )
 
-# Also copy the PDB for easier crash-dump debugging.
-add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "$<TARGET_PDB_FILE:${PROJECT_NAME}>"
-        "${OUTPUT_DIR}/${PROJECT_NAME}.pdb"
-    COMMENT "Deploying ${PROJECT_NAME}.pdb"
-    VERBATIM
-)

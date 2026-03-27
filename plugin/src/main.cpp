@@ -97,10 +97,6 @@ void OnSKSEMessage(SKSE::MessagingInterface::Message* msg) {
         SkyCell::CellPreloadManager::GetSingleton().OnPreLoadGame();
         break;
 
-    case SKSE::MessagingInterface::kPostSaveGame:
-        SkyCell::CellPreloadManager::GetSingleton().OnPostLoadGame();
-        break;
-
     default:
         break;
     }

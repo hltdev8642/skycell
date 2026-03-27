@@ -3,21 +3,9 @@
   "name": "skycell",
   "version": "1.0.0",
   "dependencies": [
-    {
-      "name": "commonlibsse-ng",
-      "features": ["skyrim-se", "skyrim-ae"],
-      "version>=": "3.9.0"
-    },
-    {
-      "name": "spdlog",
-      "version>=": "1.12.0"
-    }
+    "fmt",
+    "spdlog",
+    "rapidcsv"
   ],
-  "overrides": [
-    {
-      "name": "commonlibsse-ng",
-      "version": "3.9.0"
-    }
-  ],
-  "builtin-baseline": "2024-01-01"
+  "builtin-baseline": "66c0373dc7fca549e5803087b9487edfe3aca0a1"
 }

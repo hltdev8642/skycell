@@ -31,20 +31,14 @@ static void RequestPreload(
     // Validate: doorRef must be a valid, non-null reference to a door.
     if (!doorRef) {
         vm->TraceStack("SkyCell_Native.RequestPreload: akDoorRef is None.",
-                       stackID, RE::BSScript::Severity::kWarning);
+                   stackID, RE::BSScript::IVirtualMachine::Severity::kWarning);
         return;
     }
 
     auto* base = doorRef->GetBaseObject();
     if (!base || !base->Is(RE::FormType::Door)) {
         vm->TraceStack("SkyCell_Native.RequestPreload: akDoorRef is not a door.",
-                       stackID, RE::BSScript::Severity::kWarning);
-        return;
-    }
-
-    auto* door = base->As<RE::TESObjectDOOR>();
-    if (!door || !door->IsTeleportDoor()) {
-        // Not a teleport door — nothing to preload.
+                       stackID, RE::BSScript::IVirtualMachine::Severity::kWarning);
         return;
     }
 
@@ -110,7 +104,7 @@ static void SetPreloadRadius(
 {
     if (afRadius < 512.0f || afRadius > 8192.0f) {
         vm->TraceStack("SkyCell_Native.SetPreloadRadius: radius out of range [512, 8192].",
-                       stackID, RE::BSScript::Severity::kWarning);
+                   stackID, RE::BSScript::IVirtualMachine::Severity::kWarning);
         return;
     }
     CellPreloadManager::GetSingleton().preloadRadius = afRadius;
@@ -136,7 +130,7 @@ static void SetMaxReadyCells(
 {
     if (aiMax < 1 || aiMax > 10) {
         vm->TraceStack("SkyCell_Native.SetMaxReadyCells: value out of range [1, 10].",
-                       stackID, RE::BSScript::Severity::kWarning);
+                   stackID, RE::BSScript::IVirtualMachine::Severity::kWarning);
         return;
     }
     CellPreloadManager::GetSingleton().maxReadyCells =

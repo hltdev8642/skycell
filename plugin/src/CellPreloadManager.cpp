@@ -10,17 +10,6 @@
 
 namespace {
 
-// BGSCellPreloader singleton pointer.
-// SE 1.5.97:  Offset 0x1EE9D30 in SkyrimSE.exe (needs ASLR-independent ID).
-// TODO: Replace raw offset with REL::ID once confirmed in address library.
-//
-// Signature: BGSCellPreloader* BGSCellPreloader::GetSingleton()
-// In IDA: search xrefs to "BGSCellPreloader" strings; the singleton is usually
-// a global pointer fetched via a trivial getter with no arguments.
-using CellPreloader_GetSingleton_t = RE::BGSCellPreloader* (*)();
-// REL::Relocation<CellPreloader_GetSingleton_t> CellPreloader_GetSingleton{
-//     REL::ID(514139)};  // ← TODO: confirm ID
-
 // ── TESObjectCELL::LoadCell ────────────────────────────────────────────────
 // This function sets up a cell for rendering: attaches references, runs
 // placement scripts, and increments loadCount.  It is NOT the streaming
@@ -343,8 +332,9 @@ void CellPreloadManager::OnFrameUpdate() {
 // ── Worker thread ──────────────────────────────────────────────────────────────
 
 void CellPreloadManager::WorkerThreadFunc() {
-    logger::info("[CellPreloadManager] Worker thread running (tid={}).",
-                 std::this_thread::get_id());
+    const auto tidHash = std::hash<std::thread::id>{}(std::this_thread::get_id());
+    logger::info("[CellPreloadManager] Worker thread running (tid_hash={}).",
+                 tidHash);
 
     while (m_running) {
         RE::TESObjectCELL* cellToLoad = nullptr;

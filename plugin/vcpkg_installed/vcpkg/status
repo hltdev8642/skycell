@@ -1,0 +1,57 @@
+Package: vcpkg-cmake-config
+Version: 2024-05-23
+Architecture: x64-windows
+Multi-Arch: same
+Abi: a3c61b7960490bc4ae37b0dd4639e671768ef73acbdf323286e4f018356fdf63
+Status: install ok installed
+
+Package: vcpkg-cmake
+Version: 2024-04-23
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 7fa18c243932a0d267509e56b582781f47046b3793adff9d24b724f45b41d9a6
+Status: install ok installed
+
+Package: fmt
+Version: 12.1.0
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 12d8ca32cb2cdb6b02f1438f3d2eabe398ae7c1f706a0306ded8c0be25c99d31
+Description: {fmt} is an open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.
+Status: install ok installed
+
+Package: rapidcsv
+Version: 8.90
+Depends: vcpkg-cmake:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 5be4dd6697e5e96180e706198c0b55e789d4fa56699c051a22b1176ad8771890
+Description: Rapidcsv is a C++ header-only library for CSV parsing.
+Status: install ok installed
+
+Package: spdlog
+Version: 1.17.0
+Depends: vcpkg-cmake:x64-windows, vcpkg-cmake-config:x64-windows
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Abi: 050c9ace0ba700e7a8561e9b5ca86a5338c0a56e852714645ba1a333ee447acd
+Description: Very fast, header-only/compiled, C++ logging library.
+Default-Features: fmt, tz-offset
+Status: install ok installed
+
+Package: spdlog
+Feature: fmt
+Depends: fmt
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Description: Use fmt library
+Status: install ok installed
+
+Package: spdlog
+Feature: tz-offset
+Architecture: x64-windows-static-md
+Multi-Arch: same
+Description: Omit %z timezone offset (use on platforms without tm_gmtoff)
+Status: install ok installed
+
